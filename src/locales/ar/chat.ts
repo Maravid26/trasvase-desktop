@@ -1,7 +1,7 @@
 export default {
   pairing_identity_changed: 'تغيّر المفتاح العام للجهاز. ربما أعيد تثبيت التطبيق عليه. قارن البصمة الكاملة قبل الوثوق به.',
   pairing_trust: 'الوثوق',
-  pairing_manage_identity_changed: 'لم تعد هوية الجهاز تطابق الاقتران المحفوظ. ربما أُعيد تثبيت PlainApp عليه. ألغِ العملية إذا لم تتوقع هذا التغيير أو لم تستطع التحقق من الجهاز.',
+  pairing_manage_identity_changed: 'لم تعد هوية الجهاز تطابق الاقتران المحفوظ. ربما أُعيد تثبيت Trasvase عليه. ألغِ العملية إذا لم تتوقع هذا التغيير أو لم تستطع التحقق من الجهاز.',
   pairing_compare_code: 'اسمح فقط إذا تطابقت الرموز.',
   show_in_finder: 'إظهار في Finder',
   save_as: 'حفظ باسم…',
@@ -78,7 +78,7 @@ export default {
   delivery_status_summary: 'تم تسليم {delivered} من {total}',
   delivery_failed: 'خطأ',
   nearby_devices: 'الأجهزة القريبة',
-  nearby_bluetooth_idle: 'اعثر على مزيد من أجهزة PlainApp القريبة عبر البلوتوث.',
+  nearby_bluetooth_idle: 'اعثر على مزيد من أجهزة Trasvase القريبة عبر البلوتوث.',
   nearby_bluetooth_enable: 'تفعيل Bluetooth',
   nearby_bluetooth_starting: 'في انتظار البلوتوث. يستمر البحث على الشبكة المحلية.',
   nearby_bluetooth_off: 'البلوتوث مغلق. البحث جارٍ على الشبكة المحلية فقط.',

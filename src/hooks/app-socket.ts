@@ -21,7 +21,7 @@ import type { PairingRequest } from '@/lib/pairing-types'
 
 export function useAppSocket() {
   const { t } = useI18n()
-  document.title = 'PlainApp'
+  document.title = 'Trasvase'
 
   const route = useRoute()
   const connected = ref<boolean | null>(null)

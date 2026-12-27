@@ -160,7 +160,7 @@ it('exports a ZIP for local logs and does not clear until confirmed or export on
   try {
     await view.shareLogs()
     expect(mock.request).toHaveBeenCalledExactlyOnceWith('mutation { exportAppLogs }', undefined, 120_000)
-    expect(mock.invoke).toHaveBeenCalledExactlyOnceWith('save_file_as', { path: '/test/cache/logs.zip', name: 'PlainApp-logs.zip' })
+    expect(mock.invoke).toHaveBeenCalledExactlyOnceWith('save_file_as', { path: '/test/cache/logs.zip', name: 'Trasvase-logs.zip' })
     await view.askClearLogs()
     expect(mock.clearLogs).not.toHaveBeenCalled()
     mock.pushModal.mock.lastCall?.[1].onConfirm()

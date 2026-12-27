@@ -478,6 +478,7 @@ declare module 'vue' {
     OrganizeConfirmModal: typeof import('./src/components/lightbox/OrganizeConfirmModal.vue')['default']
     PageUploadItem: typeof import('./src/components/PageUploadItem.vue')['default']
     PairingRequestModal: typeof import('./src/views/chat/PairingRequestModal.vue')['default']
+    PalettePicker: typeof import('./src/components/PalettePicker.vue')['default']
     PClipboard: typeof import('./src/views/clipboard/PClipboard.vue')['default']
     PeerGroupShell: typeof import('./src/components/PeerGroupShell.vue')['default']
     PeerIcon: typeof import('./src/components/PeerIcon.vue')['default']

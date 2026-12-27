@@ -2,7 +2,7 @@
   <header class="header">
     <HeaderActions :logged-in="false" />
   </header>
-  <h1>PlainApp</h1>
+  <h1><img src="/logo.svg" alt="" />Trasvase</h1>
   <div class="login-block">
     <slot />
   </div>
@@ -20,8 +20,16 @@ import HeaderActions from './HeaderActions.vue'
 }
 
 h1 {
-  margin-top: 100px;
-  text-align: center;
+  margin-top: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+
+  img {
+    width: 72px;
+    height: 72px;
+  }
 }
 
 .login-block {

@@ -4,9 +4,10 @@ import * as core from './core'
 interface AppearancePreferences {
   locale: string
   dark_theme: 'USE_DEVICE_THEME' | 'ON' | 'OFF'
+  palette: string
 }
 
-export const APPEARANCE_KEYS = ['locale', 'dark_theme'] as const
+export const APPEARANCE_KEYS = ['locale', 'dark_theme', 'palette'] as const
 
 export function get<K extends keyof AppearancePreferences>(key: K, fallback: AppearancePreferences[K]): AppearancePreferences[K] {
   return __IS_TAURI__ ? core.get(key, fallback) : browser.get(key, fallback)

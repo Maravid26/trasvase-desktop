@@ -417,9 +417,9 @@ it.each([
   const view = await mount('', false, { paired: false, status, devices: hasResults ? [discovered] : [] })
   expect(view.searching()).toBe(searching)
   if (status === DiscoveryStatus.SEARCHING || status === DiscoveryStatus.OK) {
-    expect(view.text()).toContain('Searching for nearby PlainApp devices…')
+    expect(view.text()).toContain('Searching for nearby Trasvase devices…')
   } else {
-    expect(view.text()).not.toContain('Searching for nearby PlainApp devices…')
+    expect(view.text()).not.toContain('Searching for nearby Trasvase devices…')
   }
   if (status === DiscoveryStatus.NETWORK_ERROR) expect(view.text()).toContain('Unable to scan nearby devices')
 })

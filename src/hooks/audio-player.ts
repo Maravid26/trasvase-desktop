@@ -131,9 +131,9 @@ export function useAudioPlaylist(audioRef: Ref<HTMLAudioElement | undefined>, fi
       return
     }
     navigator.mediaSession.metadata = new MediaMetadata({
-      title: item.title || getFileName(item.path) || 'PlainApp',
-      artist: item.artist || app.value?.deviceName || 'PlainApp',
-      album: 'PlainApp',
+      title: item.title || getFileName(item.path) || 'Trasvase',
+      artist: item.artist || app.value?.deviceName || 'Trasvase',
+      album: 'Trasvase',
       artwork: [
         { src: '/icons/192.png', sizes: '192x192', type: 'image/png' },
         { src: '/icons/512.png', sizes: '512x512', type: 'image/png' },

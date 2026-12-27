@@ -1,7 +1,7 @@
 export default {
   pairing_identity_changed: "The device public key has changed. It may have been reinstalled. Compare the full fingerprint before trusting it.",
   pairing_trust: "Trust",
-  pairing_manage_identity_changed: 'This device’s identity no longer matches the saved pairing. PlainApp may have been reinstalled on it. Cancel if you didn’t expect this change or can’t verify the device.',
+  pairing_manage_identity_changed: 'This device’s identity no longer matches the saved pairing. Trasvase may have been reinstalled on it. Cancel if you didn’t expect this change or can’t verify the device.',
   pairing_compare_code: 'Only allow if the codes match.',
   show_in_finder: 'Show in Finder',
   save_as: 'Save As…',
@@ -78,7 +78,7 @@ export default {
   delivery_status_summary: '{delivered} / {total} delivered',
   delivery_failed: 'Error',
   nearby_devices: 'Nearby Devices',
-  nearby_bluetooth_idle: 'Find more nearby PlainApp devices with Bluetooth.',
+  nearby_bluetooth_idle: 'Find more nearby Trasvase devices with Bluetooth.',
   nearby_bluetooth_enable: 'Enable Bluetooth',
   nearby_bluetooth_starting: 'Waiting for Bluetooth. Local network search continues.',
   nearby_bluetooth_off: 'Bluetooth is turned off. Searching on your local network only.',

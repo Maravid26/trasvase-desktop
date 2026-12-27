@@ -100,6 +100,11 @@ watch(() => router.currentRoute.value, (to) => {
   flex-direction: column;
   align-items: center;
   padding: 8px 0;
+  background: var(--pl-rail);
+
+  > :deep(.v-dropdown-container .btn-icon) {
+    color: var(--pl-on-rail);
+  }
 }
 
 .rail-items {
@@ -124,7 +129,7 @@ watch(() => router.currentRoute.value, (to) => {
   align-items: center;
   justify-content: center;
   border-radius: 12px;
-  color: var(--md-sys-color-on-surface-variant);
+  color: var(--pl-on-rail);
   margin: 6px 0;
   text-decoration: none;
   flex-shrink: 0;
@@ -136,10 +141,13 @@ watch(() => router.currentRoute.value, (to) => {
   }
 }
 
-.rail-item:hover,
+.rail-item:hover {
+  background: color-mix(in srgb, var(--pl-rail-active) 50%, transparent);
+}
+
 .rail-item.active {
-  background: color-mix(in srgb, var(--md-sys-color-primary) 12%, transparent);
-  color: var(--md-sys-color-primary);
+  background: var(--pl-rail-active);
+  color: var(--pl-on-rail-active);
 }
 
 .rail-spacer {
