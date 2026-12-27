@@ -50,16 +50,16 @@
     <div v-else-if="showGroups || !mainStore.imagesCardView" class="media-grid" :class="{ 'select-mode': selection.checked }">
       <PageUploadItem v-for="task in pendingUploads" :key="task.id" :item="task" preview="image" kind="grid" />
       <MediaGridItem v-for="(item, idx) in items" :key="item.id" :item="item" :index="idx" />
-      <template v-if="loading && items.length === 0 && !pendingUploads.length"><section v-for="i in limit" :key="i" class="skeleton-image media-item"></section></template>
+      <template v-if="loading && !loaded && items.length === 0 && !pendingUploads.length"><section v-for="i in limit" :key="i" class="skeleton-image media-item"></section></template>
     </div>
 
     <div v-else class="main-list media-list" :class="{ 'select-mode': selection.checked }">
       <PageUploadItem v-for="task in pendingUploads" :key="task.id" :item="task" preview="image" kind="media" :compact="compact" />
       <MediaListItem v-for="(item, i) in items" :key="item.id" :item="item" :index="i" />
-      <image-video-list-skeleton v-if="loading && items.length === 0 && !pendingUploads.length" :limit="limit" :is-phone="compact" />
+      <image-video-list-skeleton v-if="loading && !loaded && items.length === 0 && !pendingUploads.length" :limit="limit" :is-phone="compact" />
     </div>
 
-    <NoDataPlaceholder v-if="!loading && items.length === 0 && !pendingUploads.length" :loading="loading" :access="app.access" :device-type="app.deviceType" :placeholder-key="listError" feature="IMAGES" />
+    <NoDataPlaceholder v-if="(loaded || !loading) && items.length === 0 && !pendingUploads.length" :loading="loading && !loaded" :access="app.access" :device-type="app.deviceType" :placeholder-key="listError" feature="IMAGES" />
     <v-pagination v-if="!scrollMode && selection.total > limit" :page="page" :go="gotoPage" :total="selection.total" :limit="limit" :page-size="limit" :on-change-page-size="onChangePageSize" />
     <div v-if="scrollMode" ref="sentinel" class="scroll-sentinel"><v-circular-progress v-if="loading && items.length > 0" indeterminate class="sm" /></div>
     <input ref="fileInput" style="display: none" type="file" accept="image/*" multiple @change="upload.uploadChanged" />
@@ -115,7 +115,7 @@ const list = useMediaList(route, {
 }, settings)
 useMediaUpdates(route, list)
 
-const { items, loading, listError, scrollMode, sentinel, showGroups } = list
+const { items, loading, listError, scrollMode, sentinel, loaded, showGroups } = list
 const { buckets, tags, bucketsMap, viewBucket } = list.catalog
 const selection = proxyRefs(list.selection)
 const actions = proxyRefs(useMediaSelectionActions(route, list.selection))

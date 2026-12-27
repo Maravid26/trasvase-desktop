@@ -359,3 +359,31 @@ it('refreshes Images immediately on removal and coalesces subsequent updates', a
     expect(doFetch).toHaveBeenCalledTimes(3)
   } finally { app.unmount() }
 })
+
+it.each([[DataType.IMAGE, 'images'], [DataType.VIDEO, 'videos']] as const)(
+  '%s asks once while access is denied and loads when it is granted', async (type, routePath) => {
+    vi.stubGlobal('IntersectionObserver', class {
+      constructor(private callback: (entries: { isIntersecting: boolean }[]) => void) {}
+      observe() { this.callback([{ isIntersecting: true }]) }
+      disconnect() {}
+    })
+    const { app, page, doFetch, pending, respond } = mountMediaPage(type, routePath)
+    const deny = async (request: number) => {
+      pending[request]({ data: [], errors: [{ message: 'NO_PERMISSION' }] } as never)
+      await vi.advanceTimersByTimeAsync(0)
+    }
+    try {
+      page.scrollPaging.value = true
+      await nextTick()
+      await deny(0)
+      await deny(1)
+      page.sentinel.value = {} as HTMLElement
+      await vi.advanceTimersByTimeAsync(0)
+      expect(doFetch).toHaveBeenCalledTimes(2)
+      state.subscriptions.get('accessUpdated')?.({ types: [] })
+      expect(doFetch).toHaveBeenLastCalledWith('fixture', expect.objectContaining({ offset: 0, limit: 50 }), { fresh: true })
+      await respond(2, [{ id: 'granted' }])
+      expect(page.items.value).toEqual([{ id: 'granted' }])
+    } finally { app.unmount() }
+  },
+)

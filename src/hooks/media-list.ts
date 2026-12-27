@@ -6,6 +6,7 @@ import { useBuckets, useBucketsTags } from '@/hooks/media'
 import { useMediaFacets } from '@/hooks/media-facets'
 import type { MediaRoute } from '@/hooks/media-route'
 import { useMediaScroll } from '@/hooks/media-scroll'
+import { AccessErrorCode } from '@/lib/api/access-error-code'
 import { getFileId } from '@/lib/api/file'
 import { initLazyQuery } from '@/lib/api/query'
 import { DataType } from '@/lib/data'
@@ -83,6 +84,8 @@ export function useMediaList<Result, Item extends IData>(route: MediaRoute, sour
     handle(data, error, context) {
       loaded.value = true
       setListError(error)
+      // A denied list is emptied, which re-arms the scroll sentinel: without this it would ask for pages forever.
+      if (error === AccessErrorCode.NoPermission) noMore.value = true
       if (error || !data) return
       const result = source.read(data)
       let rows = result.items
