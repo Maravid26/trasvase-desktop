@@ -428,7 +428,7 @@ export function updateDocumentTitle(): void {
   const group = (router.currentRoute.value.meta.group as string) || ''
   const titleKey = group === 'search' ? 'search' : `page_title.${group}`
   const title = group ? String((i18n.global as any).t(titleKey)) : ''
-  const base = title && title !== titleKey ? `${title} - PlainApp` : 'PlainApp'
+  const base = title && title !== titleKey ? `${title} - Trasvase` : 'Trasvase'
   const deviceName = useTempStore().app?.deviceName
     || findLoginPeer(getRemoteClientId())?.name
     || ''

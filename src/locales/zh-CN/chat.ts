@@ -76,7 +76,7 @@ export default {
   delivery_status_summary: '{delivered} / {total} 已送达',
   delivery_failed: '错误',
   nearby_devices: '附近设备',
-  nearby_bluetooth_idle: '通过蓝牙发现更多附近的 PlainApp 设备。',
+  nearby_bluetooth_idle: '通过蓝牙发现更多附近的 Trasvase 设备。',
   nearby_bluetooth_enable: '启用蓝牙',
   nearby_bluetooth_starting: '正在等待蓝牙，局域网搜索会继续。',
   nearby_bluetooth_off: '蓝牙已关闭，仅通过局域网搜索。',

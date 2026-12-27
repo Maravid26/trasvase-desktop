@@ -13,7 +13,7 @@ it('supplies a separate localized update title to the macOS window', () => {
   try {
     applyMenuLabels()
     expect(invoke).toHaveBeenCalledWith('set_menu_locale', {
-      labels: expect.objectContaining({ about: 'menu.about PlainApp', update: '更新 PlainApp' }),
+      labels: expect.objectContaining({ about: 'menu.about Trasvase', update: '更新 Trasvase' }),
     })
   } finally {
     vi.unstubAllGlobals()

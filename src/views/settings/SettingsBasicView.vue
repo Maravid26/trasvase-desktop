@@ -88,7 +88,7 @@ async function run(action: NonNullable<typeof busy.value>, work: () => Promise<v
 
 function backup() {
   return run('backup', async () => {
-    await invoke('native_export_app_backup', { name: `PlainApp-backup-${new Date().toISOString().slice(0, 10)}.zip` })
+    await invoke('native_export_app_backup', { name: `Trasvase-backup-${new Date().toISOString().slice(0, 10)}.zip` })
   })
 }
 

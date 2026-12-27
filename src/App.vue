@@ -75,8 +75,8 @@ watch(
   ([peers]) => {
     const session = peers.find((s) => s.id === getRemoteClientId())
     const name = isLocalMode()
-      ? (app.value?.deviceName || 'PlainApp')
-      : (session?.name || (session ? peerHost(session) : '') || 'PlainApp')
+      ? (app.value?.deviceName || 'Trasvase')
+      : (session?.name || (session ? peerHost(session) : '') || 'Trasvase')
     setWindowDeviceName(name)
     updateDocumentTitle()
   },

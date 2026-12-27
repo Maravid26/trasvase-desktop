@@ -32,11 +32,11 @@ const load = (key: string) => i18n.global.t(key)
 export function applyMenuLabels(): void {
   if (!__IS_TAURI__) return
   const labels: MenuLabels = {
-    about: `${load('menu.about')} PlainApp`,
-    update: `${load('update_button')} PlainApp`,
-    quit: `${load('menu.quit')} PlainApp`,
+    about: `${load('menu.about')} Trasvase`,
+    update: `${load('update_button')} Trasvase`,
+    quit: `${load('menu.quit')} Trasvase`,
     services: load('menu.services'),
-    hide: `${load('menu.hide')} PlainApp`,
+    hide: `${load('menu.hide')} Trasvase`,
     hideOthers: load('menu.hide_others'),
     showAll: load('menu.show_all'),
     file: load('menu.file'),

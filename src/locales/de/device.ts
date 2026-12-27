@@ -1,13 +1,13 @@
 export default {
   usb_prompt: {
     title: "{device} per USB verbinden?",
-    body: "PlainApp muss das Smartphone in den USB-Zubehörmodus schalten.",
+    body: "Trasvase muss das Smartphone in den USB-Zubehörmodus schalten.",
     files: "Laufende USB-Dateiübertragungen werden unterbrochen.",
     tethering: "USB-Tethering wird dadurch deaktiviert.",
     unknown: "Das kann Dateiübertragungen oder USB-Tethering unterbrechen.",
     later: "Jetzt nicht",
     confirm: "Wechseln und verbinden",
-    failed: "Verbindung fehlgeschlagen. Prüfe PlainApp auf dem Smartphone und stecke das Kabel neu ein.",
+    failed: "Verbindung fehlgeschlagen. Prüfe Trasvase auf dem Smartphone und stecke das Kabel neu ein.",
   },
   device_info: 'Geräteinformationen',
   basic_info: 'Grundlegende Informationen',

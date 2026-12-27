@@ -1,0 +1,89 @@
+// Pastel panel palettes. Each one only picks a hue; lightness and chroma are shared,
+// so contrast is the same in all of them. The picker samples reuse the hue. The default green lives in _base.scss.
+$hues: (
+  mint: 165,
+  sky: 235,
+  lavender: 300,
+  rose: 355,
+  peach: 55,
+  vanilla: 95,
+);
+
+@each $name, $hue in $hues {
+  [data-palette='#{$name}'] {
+    --pl-hue: #{$hue};
+  }
+}
+
+@mixin tokens($tokens) {
+  @each $name, $value in $tokens {
+    --md-sys-color-#{$name}: oklch(#{$value} var(--pl-hue));
+  }
+}
+
+:root[data-palette] {
+  @include tokens((
+    background: 98% 0.012,
+    on-background: 28% 0.04,
+    surface: 98% 0.012,
+    surface-dim: 86% 0.03,
+    surface-container-low: 99.3% 0.005,
+    surface-container: 94% 0.035,
+    surface-container-high: 91.5% 0.045,
+    surface-container-highest: 89% 0.055,
+    on-surface: 28% 0.04,
+    surface-variant: 92.5% 0.045,
+    on-surface-variant: 44% 0.04,
+    inverse-surface: 30% 0.04,
+    outline: 58% 0.04,
+    outline-variant: 85% 0.04,
+    surface-tint: 47% 0.09,
+    primary: 47% 0.09,
+    primary-container: 88% 0.07,
+    on-primary-container: 30% 0.06,
+    inverse-primary: 83% 0.08,
+    secondary: 47% 0.09,
+    secondary-container: 88% 0.07,
+    on-secondary-container: 30% 0.06,
+  ));
+  --pl-rail: oklch(86% 0.075 var(--pl-hue));
+  --pl-on-rail: oklch(38% 0.06 var(--pl-hue));
+  --pl-rail-active: oklch(47% 0.09 var(--pl-hue));
+  --pl-on-rail-active: #ffffff;
+}
+
+:root[data-palette].dark {
+  @include tokens((
+    background: 24% 0.02,
+    on-background: 94% 0.015,
+    surface: 24% 0.02,
+    surface-dim: 17% 0.015,
+    surface-bright: 38% 0.03,
+    surface-container-lowest: 17% 0.015,
+    surface-container-low: 29% 0.025,
+    surface-container: 20% 0.018,
+    surface-container-high: 33% 0.03,
+    surface-container-highest: 37% 0.035,
+    on-surface: 94% 0.015,
+    surface-variant: 33% 0.03,
+    on-surface-variant: 78% 0.03,
+    inverse-surface: 94% 0.015,
+    inverse-on-surface: 28% 0.04,
+    outline: 60% 0.03,
+    outline-variant: 37% 0.03,
+    surface-tint: 84% 0.08,
+    primary: 84% 0.08,
+    on-primary: 28% 0.05,
+    primary-container: 42% 0.07,
+    on-primary-container: 93% 0.04,
+    inverse-primary: 47% 0.09,
+    secondary: 84% 0.08,
+    on-secondary: 28% 0.05,
+    secondary-container: 38% 0.06,
+    on-secondary-container: 93% 0.04,
+  ));
+  --pl-rail: oklch(33% 0.05 var(--pl-hue));
+  --pl-on-rail: oklch(84% 0.05 var(--pl-hue));
+  --pl-rail-active: oklch(84% 0.08 var(--pl-hue));
+  --pl-on-rail-active: oklch(28% 0.05 var(--pl-hue));
+}

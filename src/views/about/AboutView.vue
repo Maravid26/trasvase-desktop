@@ -3,7 +3,7 @@
     <div class="about-card">
       <div class="logo-wrap">
         <div class="logo-glow" />
-        <img class="logo" src="/logo.svg" alt="PlainApp" draggable="false" />
+        <img class="logo" src="/logo.svg" alt="Trasvase" draggable="false" />
       </div>
 
       <p class="version">{{ $t('version') }} {{ version }}</p>
@@ -53,11 +53,7 @@
 </template>
 
 <script setup lang="ts">
-import Discord from '@/assets/discord.svg?component'
 import GitHub from '@/assets/github.svg?component'
-import X from '@/assets/x.svg?component'
-import Reddit from '@/assets/reddit.svg?component'
-import YouTube from '@/assets/youtube.svg?component'
 import { GqlError } from '@/lib/api/gql-error'
 
 import { ref, onMounted, onUnmounted, watch } from 'vue'
@@ -76,11 +72,7 @@ import { copyTextToClipboard } from '@/lib/clipboard'
 type UpdateCheck = Pick<GqlResultType<'appUpdateGQL'>['appUpdate'], 'hasUpdate' | 'latestVersion' | 'url'>
 
 const links = [
-  { name: 'Discord', icon: Discord, url: 'https://discord.gg/RQWcS6DEEe' },
-  { name: 'GitHub', icon: GitHub, url: 'https://github.com/plainhub/plain-app' },
-  { name: 'X', icon: X, url: 'https://x.com/ismartcoding' },
-  { name: 'Reddit', icon: Reddit, url: 'https://www.reddit.com/r/plainapp' },
-  { name: 'YouTube', icon: YouTube, url: 'https://www.youtube.com/@ismartcoding' },
+  { name: 'GitHub', icon: GitHub, url: 'https://github.com/Maravid26/trasvase-app' },
 ]
 
 const { app } = storeToRefs(useTempStore())

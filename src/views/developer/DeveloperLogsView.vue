@@ -225,7 +225,7 @@ async function shareLogs() {
     if (result.errors?.length) throw GqlError.fromGraphql(result.errors[0])
     const path = result.data?.exportAppLogs
     if (!path) { emitter.emit('toast', t('basic_settings.no_logs')); return }
-    await invoke('save_file_as', { path, name: 'PlainApp-logs.zip' })
+    await invoke('save_file_as', { path, name: 'Trasvase-logs.zip' })
   } catch (error) {
     if (current === activation) showActionError(error)
   } finally { sharing.value = false }

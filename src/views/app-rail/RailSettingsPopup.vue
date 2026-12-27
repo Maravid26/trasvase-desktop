@@ -19,6 +19,11 @@
         </div>
       </div>
 
+      <router-link to="/settings/customize-ui" class="dropdown-item settings-row" @click="open = false">
+        <i-lucide:palette class="feature-icon" />
+        <span>{{ $t('palette.title') }}</span>
+      </router-link>
+
       <div class="language-card">
         <button
           type="button"

@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import * as browser from '@/lib/prefs/browser'
 import * as appearance from '@/lib/prefs/appearance'
-import { getCurrentMode, changeColor, changeColorMode } from '@/lib/theme'
+import { getCurrentMode, changeColor, changeColorMode, changePalette } from '@/lib/theme'
 import macosBackground from '../../../src-tauri/capabilities/macos-window-background.json'
 
 const mock = vi.hoisted(() => ({
@@ -23,7 +23,7 @@ beforeEach(() => {
     removeItem: (key: string) => storage.delete(key),
     clear: () => storage.clear(),
   })
-  vi.stubGlobal('document', { documentElement: { classList: { add: vi.fn(), remove: vi.fn() } } })
+  vi.stubGlobal('document', { documentElement: { dataset: {}, classList: { add: vi.fn(), remove: vi.fn() } } })
   vi.stubGlobal('window', { matchMedia: () => ({ matches: false }) })
   vi.stubGlobal('navigator', { userAgent: 'Macintosh' })
   vi.stubEnv('VITE_MAC_APP_STORE', '')
@@ -122,4 +122,15 @@ it('scopes both background permissions to ordinary Mac windows', () => {
     'core:window:allow-set-background-color',
     'core:webview:allow-set-webview-background-color',
   ])
+})
+
+it('remembers a pastel palette and returns to the default for green or unknown values', () => {
+  const { dataset } = document.documentElement
+  changePalette('lavender')
+  expect([storage.get('palette'), dataset.palette]).toEqual(['lavender', 'lavender'])
+  storage.set('palette', 'unknown')
+  changeColor()
+  expect('palette' in dataset).toBe(false)
+  changePalette('')
+  expect('palette' in dataset).toBe(false)
 })

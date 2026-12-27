@@ -4,6 +4,26 @@ import { get as prefsGet, set as prefsSet } from '@/lib/prefs/appearance'
 
 export type ColorMode = ReturnType<typeof prefsGet<'dark_theme'>>
 
+// The pastel hues are in styles/_palettes.scss; '' is the default green.
+export const PALETTES = ['', 'mint', 'sky', 'lavender', 'rose', 'peach', 'vanilla'] as const
+export type Palette = typeof PALETTES[number]
+
+export function getPalette(): Palette {
+  const value = prefsGet('palette', '')
+  return PALETTES.find(palette => palette === value) ?? ''
+}
+
+export function applyPalette() {
+  const palette = getPalette()
+  if (palette) document.documentElement.dataset.palette = palette
+  else delete document.documentElement.dataset.palette
+}
+
+export function changePalette(palette: Palette) {
+  void prefsSet('palette', palette).catch(console.error)
+  applyPalette()
+}
+
 export function isModeDark(mode: ColorMode): boolean {
   return mode === 'USE_DEVICE_THEME' ? window.matchMedia('(prefers-color-scheme: dark)').matches : mode === 'ON'
 }
@@ -18,6 +38,7 @@ export function saveColorMode(mode: ColorMode) {
 }
 
 export function changeColor() {
+  applyPalette()
   const lastColorMode = getCurrentMode()
   const isDark = isModeDark(lastColorMode)
   applyDarkClass(isDark)

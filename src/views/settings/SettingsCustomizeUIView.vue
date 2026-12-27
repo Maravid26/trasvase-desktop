@@ -1,5 +1,6 @@
 <template>
   <div class="scroll-content card-grid customize-ui">
+    <PalettePicker />
     <FeatureSortToggleList v-model="sidebarIds" sidebar :features="sidebarFeatures" />
     <FeatureSortToggleList v-model="homeIds" :features="homeFeatures" />
   </div>

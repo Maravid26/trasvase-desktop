@@ -1,4 +1,8 @@
-# Plain Desktop
+# Trasvase Desktop
+
+Panel web y programa de escritorio de [Trasvase](https://github.com/Maravid26/trasvase-app). Es una versión modificada de [plain-desktop](https://github.com/plainhub/plain-desktop), con licencia MIT; el texto original sigue abajo.
+
+## Plain Desktop
 
 This is desktop app and web ui source code of [PlainApp](https://github.com/plainhub/plain-app).
 
